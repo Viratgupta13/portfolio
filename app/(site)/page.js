@@ -1,43 +1,44 @@
 import Words from '@/components/Words';
 import HeroScatter from '@/components/HeroScatter';
 import AvailabilityMachine from '@/components/AvailabilityMachine';
+import ProjectWindow from '@/components/ProjectWindow';
 import { site, skills, jobs, creds } from '@/lib/data';
 
 /* Selected work: real screenshots / recordings from /public/assets only. One place to rename a project. */
 const WORK = [
   {
-    slug: 'sentinel', layout: 'wide', imgs: ['/assets/work-sentinel-1.jpg', '/assets/work-sentinel-2.jpg', '/assets/work-sentinel-3.jpg'], n: '01', name: 'Sentinel', kind: 'AI code reviewer',
+    slug: 'sentinel', video: '/assets/projects/sentinel.mp4', poster: '/assets/projects/sentinel.jpg', type: 'GitHub App', desc: "An AI code reviewer for GitHub. It reads every pull request before your teammates do, points at the risky line and explains why. It also remembers why the team removed things, so they don't creep back in.", host: 'sentinel-us50.onrender.com', layout: 'wide', imgs: ['/assets/work-sentinel-1.jpg', '/assets/work-sentinel-2.jpg', '/assets/work-sentinel-3.jpg'], n: '01', name: 'Sentinel', kind: 'AI code reviewer',
     blurb: "Reads every pull request before your teammates do and points at the risky line, with the reason. It also remembers why the team removed things, so they don't quietly come back.",
     tags: ['Python', 'LLMs', 'GitHub App', 'Postgres'],
     links: [['Live site', 'https://sentinel-us50.onrender.com/'], ['GitHub', 'https://github.com/Viratgupta13/sentinel']],
   },
   {
-    slug: 'study-room', layout: 'wide', imgs: ['/assets/work-study-room-1.jpg', '/assets/work-study-room-2.jpg', '/assets/work-study-room-3.jpg'], n: '02', name: 'Study Room', kind: 'Watch and code together',
+    slug: 'study-room', video: '/assets/projects/study-room.mp4', poster: '/assets/projects/study-room.jpg', type: 'Web app', desc: "Watch a lecture, write code and see your friends, all on one screen. The video stays in sync for everyone, so nobody has to ask 'which minute are you on?'", host: 'study-room.viratgupta.workers.dev', layout: 'wide', imgs: ['/assets/work-study-room-1.jpg', '/assets/work-study-room-2.jpg', '/assets/work-study-room-3.jpg'], n: '02', name: 'Study Room', kind: 'Watch and code together',
     blurb: "The lecture, VS Code and your friends on one screen, with the video in sync for everyone. Built because I was tired of switching tabs and asking 'which minute are you on?'",
     tags: ['JavaScript', 'WebRTC', 'WebSockets', 'Cloudflare'],
     links: [['Live site', 'https://study-room.viratgupta.workers.dev/'], ['GitHub', 'https://github.com/Viratgupta13/study-room']],
   },
   {
-    slug: 'saabi', layout: 'wide', imgs: ['/assets/work-saabi-1.jpg', '/assets/work-saabi-2.jpg', '/assets/work-saabi-3.jpg'], n: '03', name: 'SAABI', kind: 'AI breed identification',
+    slug: 'saabi', video: '/assets/projects/saabi.mp4', poster: '/assets/projects/saabi.jpg', type: 'Web app', desc: 'Upload a photo of cattle or a buffalo and it names the breed. Photos of anything else are flagged instead of guessed at.', host: 'saabi-qhel.onrender.com', layout: 'wide', imgs: ['/assets/work-saabi-1.jpg', '/assets/work-saabi-2.jpg', '/assets/work-saabi-3.jpg'], n: '03', name: 'SAABI', kind: 'AI breed identification',
     blurb: 'Upload a photo of cattle or a buffalo and it names the breed. Photos that are neither get flagged instead of guessed at.',
     tags: ['Python', 'Computer vision', 'MobileNetV2'],
     award: 'ICAR Shitij Innovation Program — Winner',
     links: [['Live demo', 'https://saabi-qhel.onrender.com/'], ['GitHub', 'https://github.com/Viratgupta13/saabi-cattle-breed-classifier']],
   },
   {
-    slug: 'ledgerly', layout: 'phones', imgs: ['/assets/work-ledgerly-1.jpg', '/assets/work-ledgerly-2.jpg', '/assets/work-ledgerly-3.jpg'], n: '04', name: 'Ledgerly', kind: 'Personal finance app',
+    slug: 'ledgerly', video: '/assets/projects/ledgerly.mp4', poster: '/assets/projects/ledgerly.jpg', type: 'Mobile app', desc: "Turns your bank and UPI messages into a spending log you only have to review once. Built for people whose budgeting plan used to be 'vibes'.", host: 'ledgerly-virat12.vercel.app', layout: 'phones', imgs: ['/assets/work-ledgerly-1.jpg', '/assets/work-ledgerly-2.jpg', '/assets/work-ledgerly-3.jpg'], n: '04', name: 'Ledgerly', kind: 'Personal finance app',
     blurb: "Turns your bank and UPI texts into a spending log you only have to review once. For people whose budgeting plan used to be 'vibes'.",
     tags: ['React Native', 'Expo', 'TypeScript', 'Supabase'],
     links: [['Live site', 'https://ledgerly-virat12.vercel.app/'], ['GitHub', 'https://github.com/Viratgupta13/ledgerly']],
   },
   {
-    slug: 'herbal-garden', layout: 'phones', imgs: ['/assets/work-herbify-1.jpg', '/assets/work-herbify-2.jpg', '/assets/work-herbify-3.jpg'], n: '05', name: 'Herbify', kind: 'Virtual herbal garden',
+    slug: 'herbal-garden', video: '/assets/projects/herbal-garden.mp4', poster: '/assets/projects/herbal-garden.jpg', type: 'Mobile app', desc: 'Browse Ayurvedic herbs, keep a garden of the ones you grow, then quiz yourself. One codebase for Android, iOS and the web.', host: 'viratgupta13.github.io/herbal-garden', layout: 'phones', imgs: ['/assets/work-herbify-1.jpg', '/assets/work-herbify-2.jpg', '/assets/work-herbify-3.jpg'], n: '05', name: 'Herbify', kind: 'Virtual herbal garden',
     blurb: 'Browse Ayurvedic herbs, keep a garden of the ones you grow, then quiz yourself. A garden where nothing dies of neglect.',
     tags: ['React Native', 'Expo'],
     links: [['Live demo', 'https://viratgupta13.github.io/herbal-garden/'], ['GitHub', 'https://github.com/Viratgupta13/herbal-garden']],
   },
   {
-    slug: 'recallos', layout: 'wide', imgs: ['/assets/work-recallos-1.jpg', '/assets/work-recallos-2.jpg', '/assets/work-recallos-3.jpg'], n: '06', name: 'RecallOS', kind: 'Spaced-repetition app',
+    slug: 'recallos', video: '/assets/projects/recallos.mp4', poster: '/assets/projects/recallos.jpg', type: 'Web app', desc: "Ranks what you're about to forget and quizzes you on it. The frontend is built; the backend is what I'm working on next.", host: 'recallos · in progress', layout: 'wide', imgs: ['/assets/work-recallos-1.jpg', '/assets/work-recallos-2.jpg', '/assets/work-recallos-3.jpg'], n: '06', name: 'RecallOS', kind: 'Spaced-repetition app',
     blurb: "Ranks what you're about to forget and quizzes you on it. The frontend is built; the backend is what I'm working on next.",
     tags: ['React 19', 'TypeScript', 'Vite', 'Tailwind 4'],
     status: 'In progress',
@@ -195,36 +196,36 @@ export default function Home() {
             <p className="work__sub">A collection of work that escaped my notes app and became actual products.</p>
           </div>
 
-          <div className="wr-wrap">
-            <div className="wr-list">
-              {WORK.map((w, i) => (
-                <article className="wr reveal" key={w.slug} data-wr={w.slug} data-active={i === 0 ? '1' : undefined}>
-                  <span className="wr__n">{w.n}</span>
-                  <div className="wr__main">
-                    <img className="wr__thumb" src={w.imgs[0]} alt="" loading="lazy" />
-                    <h3 className="wr__name"><a href={`/work/${w.slug}`}>{w.name}<span className="wr__arrow" aria-hidden="true">↗</span></a></h3>
-                    <div className="wr__meta">
-                      {w.award && <span className="wr__award"><span aria-hidden="true">🏆</span> {w.award}</span>}
-                      {w.status && <span className="wr__status">{w.status}</span>}
-                      <span className="wr__kind">{w.kind}</span>
-                      {w.tags.map((t) => <span className="wr__tag" key={t}>{t}</span>)}
+          <div className="pw-list">
+            {WORK.map((w) => {
+              const [primary, ...rest] = w.links;
+              const repo = rest.find(([t]) => t === 'GitHub');
+              return (
+                <article className="pw reveal" key={w.slug}>
+                  <div className="pw__win">
+                    <ProjectWindow video={w.video} poster={w.poster} host={w.host} name={w.name} />
+                  </div>
+                  <div className="pw__body">
+                    <p className="pw__no">{w.n}</p>
+                    <h3 className="pw__name"><a href={`/work/${w.slug}`}>{w.name}</a></h3>
+                    <p className="pw__sub"><span className="pw__type">{w.type}</span><span className="pw__kind">{w.kind}</span></p>
+                    <p className="pw__desc">{w.desc}</p>
+                    <div className="pw__meta">
+                      {w.award && <span className="pw__award"><span aria-hidden="true">🏆</span> {w.award}</span>}
+                      {w.status && <span className="pw__status">{w.status}</span>}
+                      {w.tags.filter((t) => t !== w.type).slice(0, 3).map((t) => <span className="pw__chip" key={t}>{t}</span>)}
                     </div>
-                    <p className="wr__blurb">{w.blurb}</p>
-                    <div className="wr__links">
-                      {w.links.map(([t, u]) => <a key={u} href={u} target="_blank" rel="noopener noreferrer">{t} <span aria-hidden="true">↗</span></a>)}
-                      <a className="wr__more" href={`/work/${w.slug}`}>Write-up <span aria-hidden="true">→</span></a>
+                    <div className="pw__actions">
+                      {primary
+                        ? <a className="pw__go" href={primary[1]} target="_blank" rel="noopener noreferrer">{primary[0]} <span aria-hidden="true">↗</span></a>
+                        : <a className="pw__go" href={`/work/${w.slug}`}>Read the write-up <span aria-hidden="true">→</span></a>}
+                      {primary && <a className="pw__alt" href={`/work/${w.slug}`}>Write-up →</a>}
+                      {repo && <a className="pw__alt" href={repo[1]} target="_blank" rel="noopener noreferrer">GitHub ↗</a>}
                     </div>
                   </div>
                 </article>
-              ))}
-            </div>
-            <div className="wr-panel" aria-hidden="true">
-              {WORK.map((w, i) => (
-                <div className={`wp wp--${w.layout}${i === 0 ? ' on' : ''}`} data-wp={w.slug} key={w.slug}>
-                  {w.imgs.map((src) => <img key={src} src={src} alt="" loading="lazy" />)}
-                </div>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>

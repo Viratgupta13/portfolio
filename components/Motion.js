@@ -100,7 +100,13 @@ export default function Motion() {
         add(actions, d + 0.5 + words.length * 0.045 + 0.1);
       };
       if (reduce) { [eyebrow, actions].concat(lines, words).forEach((e) => e.classList.add('is-in')); }
-      else (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => alive && requestAnimationFrame(play));
+      else {
+        /* when the opening sequence is showing, the hero waits for it ("intro:done"; 9s failsafe) */
+        const gate = root.classList.contains('intro-on')
+          ? new Promise((res) => { addEventListener('intro:done', res, { once: true }); later(res, 9000); })
+          : Promise.resolve();
+        Promise.all([document.fonts && document.fonts.ready ? document.fonts.ready : null, gate]).then(() => alive && requestAnimationFrame(play));
+      }
     }
 
     /* morph: the circle follows the cursor (eased) and opens on enter, closes on leave */
@@ -187,19 +193,6 @@ export default function Motion() {
     }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
     observers.push(io2);
     $$('.skillgroup').forEach((el) => io2.observe(el));
-
-    /* selected work: the row you point at (or focus) decides which mosaic fills the panel */
-    const rowsW = $$('[data-wr]'), panelsW = $$('.wp');
-    if (rowsW.length) {
-      const setActive = (slug) => {
-        rowsW.forEach((r) => { if (r.dataset.wr === slug) r.dataset.active = '1'; else delete r.dataset.active; });
-        panelsW.forEach((p) => p.classList.toggle('on', p.dataset.wp === slug));
-      };
-      rowsW.forEach((r) => {
-        r.addEventListener('pointerenter', () => setActive(r.dataset.wr), sig);
-        r.addEventListener('focusin', () => setActive(r.dataset.wr), sig);
-      });
-    }
 
     /* experience: scroll-spy + mobile accordion */
     const items = $$('[data-xp-item]'), jobs = $$('[data-job]'), list = $('.xp__list');

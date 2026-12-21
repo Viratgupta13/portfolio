@@ -12,7 +12,7 @@ export const metadata = {
     'Virat Gupta, full-stack developer from Bareilly. I ship web and mobile apps and put machine learning inside them: SAABI, Ledgerly, Herbal Garden, RecallOS.',
 };
 
-const init = `document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}`;
+const init = `document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}try{if(location.pathname==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-on')}catch(e){}`;
 
 export default function RootLayout({ children }) {
   return (

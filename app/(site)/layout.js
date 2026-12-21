@@ -1,10 +1,12 @@
 import SiteBar from '@/components/SiteBar';
 import Motion from '@/components/Motion';
+import Intro from '@/components/Intro';
 import { site } from '@/lib/data';
 
 export default function SiteLayout({ children }) {
   return (
     <div className="site" id="top">
+      <Intro />
       <SiteBar />
       {children}
       <footer className="foot">
