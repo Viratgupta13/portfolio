@@ -250,7 +250,7 @@ export default function Home() {
             <div className="closer__links">
               <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
               <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-              <a href={site.resume} download>Résumé <span aria-hidden="true">↓</span></a>
+              {site.resumes.map((r) => <a key={r.file} href={r.file} download={r.name}>{r.label} résumé <span aria-hidden="true">↓</span></a>)}
             </div>
           </div>
           <AvailabilityMachine />
