@@ -38,11 +38,10 @@ const WORK = [
     links: [['Live demo', 'https://viratgupta13.github.io/herbal-garden/'], ['GitHub', 'https://github.com/Viratgupta13/herbal-garden']],
   },
   {
-    slug: 'recallos', video: '/assets/projects/recallos.mp4', poster: '/assets/projects/recallos.jpg', type: 'Web app', desc: "Ranks what you're about to forget and quizzes you on it. The frontend is built; the backend is what I'm working on next.", host: 'recallos · in progress', layout: 'wide', imgs: ['/assets/work-recallos-1.jpg', '/assets/work-recallos-2.jpg', '/assets/work-recallos-3.jpg'], n: '06', name: 'RecallOS', kind: 'Spaced-repetition app',
-    blurb: "Ranks what you're about to forget and quizzes you on it. The frontend is built; the backend is what I'm working on next.",
-    tags: ['React 19', 'TypeScript', 'Vite', 'Tailwind 4'],
-    status: 'In progress',
-    links: [],
+    slug: 'recallos', video: '/assets/projects/recallos.mp4', poster: '/assets/projects/recallos.jpg', type: 'Web app', desc: "Turns your notes into questions, grades what you type, and brings each topic back just before you forget it. Fail a placement mock test and the weak topics jump to the top of your next revision.", host: 'recallos-self.vercel.app', layout: 'wide', imgs: ['/assets/work-recallos-1.jpg', '/assets/work-recallos-2.jpg', '/assets/work-recallos-3.jpg'], n: '06', name: 'RecallOS', kind: 'Spaced-repetition app',
+    blurb: "Turns your notes into questions, grades what you type, and brings each topic back just before you forget it.",
+    tags: ['React 19', 'TypeScript', 'PostgreSQL', 'Gemini'],
+    links: [['Live site', 'https://recallos-self.vercel.app/'], ['GitHub', 'https://github.com/Viratgupta13/recallos']],
   },
 ];
 
