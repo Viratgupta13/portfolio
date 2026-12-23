@@ -2,6 +2,7 @@ import Words from '@/components/Words';
 import HeroScatter from '@/components/HeroScatter';
 import AvailabilityMachine from '@/components/AvailabilityMachine';
 import ProjectWindow from '@/components/ProjectWindow';
+import FilmCard from '@/components/FilmCard';
 import { site, skills, jobs, creds } from '@/lib/data';
 
 /* Selected work: real screenshots / recordings from /public/assets only. One place to rename a project. */
@@ -90,6 +91,19 @@ export default function Home() {
         <HeroScatter />
       </section>
 
+      <section className="film film--meet" id="meet">
+        <div className="wrap">
+          <div className="film__head reveal">
+            <p className="eyebrow">Meet me / 80 seconds</p>
+            <h2>Short on time? <em>Press play.</em></h2>
+            <p>Eighty seconds on who I am and what I&apos;ve built. It plays only when you click it, with sound.</p>
+          </div>
+          <div className="film__frame reveal">
+            <FilmCard name="This is Virat" length="1:21" src="/assets/videos/meet-virat.mp4" srcTall="/assets/videos/meet-virat-tall.mp4" poster="/assets/videos/meet-virat.jpg" posterTall="/assets/videos/meet-virat-tall.jpg" />
+          </div>
+        </div>
+      </section>
+
       <section className="about" id="about">
         <div className="wrap">
           <p className="eyebrow about__label reveal">About / 01</p>
@@ -174,6 +188,9 @@ export default function Home() {
                     <span className="job__sr">Show details</span>
                   </button>
                 </h3>
+                <dl className="job__stats">
+                  {j.stats.map(([v, l]) => <div key={l}><dt>{v}</dt><dd>{l}</dd></div>)}
+                </dl>
                 <div className="job__body">
                   <p className="job__lede">{j.lede}</p>
                   <ul className="job__points">
@@ -236,6 +253,18 @@ export default function Home() {
             <div className="cred reveal"><h3>Education</h3><ul>{creds.education.map((e) => <li key={e.b}><b>{e.b}</b><span>{e.s}</span><span>{e.s2}</span></li>)}</ul></div>
             <div className="cred reveal"><h3>Awards</h3><ul>{creds.awards.map((e) => <li key={e.b + e.s}><b>{e.b}</b><span>{e.s}</span></li>)}</ul></div>
             <div className="cred reveal"><h3>Certifications</h3><ul>{creds.certs.map((e) => <li key={e.b}><b>{e.b}</b><span>{e.s}</span></li>)}</ul></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="film film--review" id="review">
+        <div className="wrap">
+          <div className="film__head reveal">
+            <h2><span className="film__big">Still not sure?</span> I asked for an <em>honest review.</em></h2>
+            <p>An AI was told to be nice, then honest. It had notes. Seventy-five seconds.</p>
+          </div>
+          <div className="film__frame reveal">
+            <FilmCard name="Honest review" length="1:15" src="/assets/videos/honest-review.mp4" srcTall="/assets/videos/honest-review-tall.mp4" poster="/assets/videos/honest-review.jpg" posterTall="/assets/videos/honest-review-tall.jpg" />
           </div>
         </div>
       </section>
